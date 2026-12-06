@@ -5,32 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#c6363c" />
   <title>Rođendanska čestitka za Dušana</title>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <main class="greeting-card" aria-live="polite">
     <div class="woven-frame" aria-hidden="true"></div>
-    <div class="corner-ornament corner-tl" aria-hidden="true">❋</div>
-    <div class="corner-ornament corner-tr" aria-hidden="true">❋</div>
-    <div class="corner-ornament corner-bl" aria-hidden="true">❋</div>
-    <div class="corner-ornament corner-br" aria-hidden="true">❋</div>
+    <span class="corner-ornament corner-tl" aria-hidden="true">❋</span>
+    <span class="corner-ornament corner-tr" aria-hidden="true">❋</span>
+    <span class="corner-ornament corner-bl" aria-hidden="true">❋</span>
+    <span class="corner-ornament corner-br" aria-hidden="true">❋</span>
 
     <section class="cover" id="cover">
       <p class="eyebrow">Jedna čestitka od srca</p>
       <h1>Dušane,</h1>
-      <button class="open-button" id="open-card" type="button">
-        Klikni ovde <span aria-hidden="true">↗</span>
-      </button>
+      <button class="open-button" id="open-card" type="button">Klikni ovde <span aria-hidden="true">↗</span></button>
       <p class="small-flourish" aria-hidden="true">✦ &nbsp; ❋ &nbsp; ✦</p>
     </section>
 
     <section class="inside" id="inside" hidden>
       <p class="eyebrow">Uz pesmu, ponos i dobro društvo</p>
-      <div class="hajduci-scene" role="img" aria-label="Pet razigranih hajduka u raznolikoj tradicionalnoj odeći">
-        <svg class="hajduci" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <div class="hajduci-scene" role="img" aria-label="Tri hajduka u crvenom, plavom i belom tradicionalnom odelu">
+        <svg class="hajduci" viewBox="0 0 600 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <g id="hajduk">
-              <path class="coat" d="M38 104 Q52 88 78 88h38q26 0 40 16l18 92H20Z" />
+              <path class="coat" d="M38 104Q52 88 78 88h38q26 0 40 16l18 92H20Z" />
               <path class="shirt" d="M78 83h38l12 116H67Z" />
               <path class="vest" d="m63 91 26 12-10 96H36l15-82Zm68 0-26 12 10 96h43l-15-82Z" />
               <path class="stitch" d="M63 105h15m-18 12h15m-17 12h15m-17 12h15m-17 12h15m-17 12h15m44-60h15m-13 12h15m-13 12h15m-13 12h15m-13 12h15m-13 12h15" />
@@ -45,11 +43,9 @@
               <path class="trouser" d="M49 195h41l-5 36H42Zm48 0h41l8 36h-43Z" />
             </g>
           </defs>
-          <g class="figure figure-extra figure-green" transform="translate(0 43) scale(.67)"><use href="#hajduk" /><path class="feather" d="M100 0q-17-32 8-47 4 25-8 47Z" /></g>
-          <g class="figure figure-left" transform="translate(110 27) scale(.78)"><use href="#hajduk" /></g>
-          <g class="figure figure-center" transform="translate(248 3) scale(1.02)"><use href="#hajduk" /></g>
-          <g class="figure figure-right" transform="translate(425 27) scale(.78)"><use href="#hajduk" /></g>
-          <g class="figure figure-extra figure-blue" transform="translate(550 43) scale(.67)"><use href="#hajduk" /><path class="turban" d="M64 35q1-27 36-29 34 3 37 29l-7 8H69Z" /><path class="turban-fold" d="M72 23q28 13 56 0M69 32q31 12 65 0" /></g>
+          <g class="figure hajduk-red" transform="translate(0 38) scale(.76)"><use href="#hajduk" /></g>
+          <g class="figure hajduk-blue" transform="translate(211 4) scale(.96)"><use href="#hajduk" /></g>
+          <g class="figure hajduk hajduk-white" transform="translate(430 38) scale(.76)"><use href="#hajduk" /></g>
         </svg>
         <span class="spark spark-one" aria-hidden="true">✦</span>
         <span class="spark spark-two" aria-hidden="true">✧</span>
@@ -59,32 +55,56 @@
       <p class="wish">Žele ti tvoji <strong>Ajduci!</strong></p>
       <p class="toast">Živ bio!</p>
       <p class="small-flourish" aria-hidden="true">✦ &nbsp; ❋ &nbsp; ✦</p>
-      <button class="sparta-button" id="sparta" type="button">A za Spart(u)…</button>
+      <button class="sparta-button" id="sparta" type="button">A za Spartu…</button>
     </section>
 
     <section class="sparta-screen" id="sparta-screen" hidden>
       <p class="eyebrow">Za naše Srpstvo</p>
-      <div class="flag-hand" role="img" aria-label="Ruka sa podignutim srednjim prstom obojena zastavom Srbije">
-        <svg viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <div class="flag-hand" role="img" aria-label="Realističnije oblikovana ruka sa podignutim srednjim prstom u bojama zastave Srbije">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <clipPath id="handClip">
-              <path d="M159 490c-39-20-58-50-57-83l3-54c2-39-1-83 4-119 4-29 23-44 48-39 13 3 22 13 25 27l7-120c2-34 17-56 43-58 27-2 44 17 46 51l7 137 10-55c6-31 22-46 45-42 23 4 33 24 28 55l-20 121c-7 43-10 70-1 104 8 31-5 58-34 75Z" />
+              <path d="M119 468c-28-13-49-34-58-63l-22-75c-8-27 4-49 25-55 19-6 37 5 46 27l14 34-1-200c0-38 17-62 45-63 30-1 48 22 49 61l3 145 13-65c6-27 23-40 44-35 22 5 30 24 24 52l-12 60 17-38c11-24 30-32 49-22 20 11 22 30 10 56l-34 74c-12 26-15 49-8 72 9 29-5 51-32 61l-38 14c-22 8-46 12-71 12h-42c-22 0-42-5-61-12Z" />
             </clipPath>
+            <linearGradient id="skin-shade" x1="0" y1="0" x2="1" y2=".2">
+              <stop offset="0" stop-color="#6c321e" stop-opacity=".42" />
+              <stop offset=".22" stop-color="#f3c79c" stop-opacity=".08" />
+              <stop offset=".62" stop-color="#ffe0b6" stop-opacity=".24" />
+              <stop offset="1" stop-color="#542817" stop-opacity=".4" />
+            </linearGradient>
+            <linearGradient id="finger-light" x1="0" y1="0" x2="1" y2="0">
+              <stop stop-color="#fff0d2" stop-opacity=".72" />
+              <stop offset=".38" stop-color="#ffe2ba" stop-opacity=".12" />
+              <stop offset="1" stop-color="#532817" stop-opacity=".35" />
+            </linearGradient>
+            <filter id="hand-shadow" x="-30%" y="-20%" width="160%" height="150%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="8" />
+              <feOffset dy="9" />
+              <feComponentTransfer><feFuncA type="linear" slope=".28" /></feComponentTransfer>
+              <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
           </defs>
-          <path class="hand-outline" d="M159 490c-39-20-58-50-57-83l3-54c2-39-1-83 4-119 4-29 23-44 48-39 13 3 22 13 25 27l7-120c2-34 17-56 43-58 27-2 44 17 46 51l7 137 10-55c6-31 22-46 45-42 23 4 33 24 28 55l-20 121c-7 43-10 70-1 104 8 31-5 58-34 75Z" />
-          <g clip-path="url(#handClip)">
-            <rect class="flag-red" x="45" y="45" width="380" height="150" />
-            <rect class="flag-blue" x="45" y="195" width="380" height="150" />
-            <rect class="flag-white" x="45" y="345" width="380" height="155" />
-            <path class="coat-mark" d="M137 138l23-12 23 12-23 12Zm0 0v58m46-58v58m-23-58v58" />
+          <g filter="url(#hand-shadow)">
+            <path class="hand-base" d="M119 468c-28-13-49-34-58-63l-22-75c-8-27 4-49 25-55 19-6 37 5 46 27l14 34-1-200c0-38 17-62 45-63 30-1 48 22 49 61l3 145 13-65c6-27 23-40 44-35 22 5 30 24 24 52l-12 60 17-38c11-24 30-32 49-22 20 11 22 30 10 56l-34 74c-12 26-15 49-8 72 9 29-5 51-32 61l-38 14c-22 8-46 12-71 12h-42c-22 0-42-5-61-12Z" />
+            <g clip-path="url(#handClip)">
+              <rect class="flag-red" x="20" y="35" width="360" height="145" />
+              <rect class="flag-blue" x="20" y="180" width="360" height="145" />
+              <rect class="flag-white" x="20" y="325" width="360" height="175" />
+              <rect x="20" y="35" width="360" height="465" fill="url(#skin-shade)" />
+              <path class="flag-crest" d="m52 150 13-8 13 8-13 8Zm0 0v34m26-34v34m-13-34v34" />
+              <path class="palm-shading" d="M69 322c18 29 39 40 70 42m67-15c23 8 44 6 62-4m-191 70c17 25 38 38 64 43" />
+            </g>
+            <path class="hand-outline" d="M119 468c-28-13-49-34-58-63l-22-75c-8-27 4-49 25-55 19-6 37 5 46 27l14 34-1-200c0-38 17-62 45-63 30-1 48 22 49 61l3 145 13-65c6-27 23-40 44-35 22 5 30 24 24 52l-12 60 17-38c11-24 30-32 49-22 20 11 22 30 10 56l-34 74c-12 26-15 49-8 72 9 29-5 51-32 61l-38 14c-22 8-46 12-71 12h-42c-22 0-42-5-61-12Z" />
+            <path class="finger-highlight" d="M145 133c1-32 13-53 31-56m-47 169c-13 9-16 25-11 41m116-38c-12 9-17 24-17 41m72-24c-12 8-17 20-17 34" />
+            <path class="finger-crease" d="M151 191q17 8 34 1m-32 12q16 6 30 0m-16 167q22 13 48 7m-128-7q13-8 25-5m120 68q21 5 39-2m-135 35q16 10 32 12" />
+            <path class="nail" d="M145 91q20-18 42-1l1 20q-21 10-42 0Z" />
+            <path class="nail-glint" d="M151 96q14-10 29-1" />
           </g>
-          <path class="hand-lines" d="M182 220c-19 8-22 35-15 65m98-63c-18 11-22 40-12 70m70-93c-16 12-18 38-10 64M232 203c-4 55-2 107 5 155m-75 66c19-13 39-16 58-9m66 11c-13-10-27-13-44-10" />
         </svg>
       </div>
-      <p class="sparta-caption">A za Srbiju!</p>
       <button class="again-button" id="back" type="button">Nazad</button>
     </section>
   </main>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
