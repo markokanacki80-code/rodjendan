@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#a81722" />
+  <meta name="theme-color" content="#c6363c" />
   <title>Rođendanska čestitka za Dušana</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <main class="greeting-card" aria-live="polite">
@@ -26,7 +26,7 @@
 
     <section class="inside" id="inside" hidden>
       <p class="eyebrow">Uz pesmu, ponos i dobro društvo</p>
-      <div class="hajduci-scene" role="img" aria-label="Pet razigranih hajduka u raznolikoj tradicionalnoj odeći, sa šajkačama, čalmom, perjanicom i vezenim jelecima">
+      <div class="hajduci-scene" role="img" aria-label="Pet razigranih hajduka u raznolikoj tradicionalnoj odeći">
         <svg class="hajduci" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <g id="hajduk">
@@ -45,18 +45,11 @@
               <path class="trouser" d="M49 195h41l-5 36H42Zm48 0h41l8 36h-43Z" />
             </g>
           </defs>
-          <g class="figure figure-extra figure-green" transform="translate(0 43) scale(.67)">
-            <use href="#hajduk" />
-            <path class="feather" d="M100 0q-17-32 8-47 4 25-8 47Z" />
-          </g>
+          <g class="figure figure-extra figure-green" transform="translate(0 43) scale(.67)"><use href="#hajduk" /><path class="feather" d="M100 0q-17-32 8-47 4 25-8 47Z" /></g>
           <g class="figure figure-left" transform="translate(110 27) scale(.78)"><use href="#hajduk" /></g>
           <g class="figure figure-center" transform="translate(248 3) scale(1.02)"><use href="#hajduk" /></g>
           <g class="figure figure-right" transform="translate(425 27) scale(.78)"><use href="#hajduk" /></g>
-          <g class="figure figure-extra figure-blue" transform="translate(550 43) scale(.67)">
-            <use href="#hajduk" />
-            <path class="turban" d="M64 35q1-27 36-29 34 3 37 29l-7 8H69Z" />
-            <path class="turban-fold" d="M72 23q28 13 56 0M69 32q31 12 65 0" />
-          </g>
+          <g class="figure figure-extra figure-blue" transform="translate(550 43) scale(.67)"><use href="#hajduk" /><path class="turban" d="M64 35q1-27 36-29 34 3 37 29l-7 8H69Z" /><path class="turban-fold" d="M72 23q28 13 56 0M69 32q31 12 65 0" /></g>
         </svg>
         <span class="spark spark-one" aria-hidden="true">✦</span>
         <span class="spark spark-two" aria-hidden="true">✧</span>
@@ -66,9 +59,32 @@
       <p class="wish">Žele ti tvoji <strong>Ajduci!</strong></p>
       <p class="toast">Živ bio!</p>
       <p class="small-flourish" aria-hidden="true">✦ &nbsp; ❋ &nbsp; ✦</p>
-      <button class="again-button" id="again" type="button">Pročitaj ponovo</button>
+      <button class="sparta-button" id="sparta" type="button">A za Spart(u)…</button>
+    </section>
+
+    <section class="sparta-screen" id="sparta-screen" hidden>
+      <p class="eyebrow">Za naše Srpstvo</p>
+      <div class="flag-hand" role="img" aria-label="Ruka sa podignutim srednjim prstom obojena zastavom Srbije">
+        <svg viewBox="0 0 500 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="handClip">
+              <path d="M159 490c-39-20-58-50-57-83l3-54c2-39-1-83 4-119 4-29 23-44 48-39 13 3 22 13 25 27l7-120c2-34 17-56 43-58 27-2 44 17 46 51l7 137 10-55c6-31 22-46 45-42 23 4 33 24 28 55l-20 121c-7 43-10 70-1 104 8 31-5 58-34 75Z" />
+            </clipPath>
+          </defs>
+          <path class="hand-outline" d="M159 490c-39-20-58-50-57-83l3-54c2-39-1-83 4-119 4-29 23-44 48-39 13 3 22 13 25 27l7-120c2-34 17-56 43-58 27-2 44 17 46 51l7 137 10-55c6-31 22-46 45-42 23 4 33 24 28 55l-20 121c-7 43-10 70-1 104 8 31-5 58-34 75Z" />
+          <g clip-path="url(#handClip)">
+            <rect class="flag-red" x="45" y="45" width="380" height="150" />
+            <rect class="flag-blue" x="45" y="195" width="380" height="150" />
+            <rect class="flag-white" x="45" y="345" width="380" height="155" />
+            <path class="coat-mark" d="M137 138l23-12 23 12-23 12Zm0 0v58m46-58v58m-23-58v58" />
+          </g>
+          <path class="hand-lines" d="M182 220c-19 8-22 35-15 65m98-63c-18 11-22 40-12 70m70-93c-16 12-18 38-10 64M232 203c-4 55-2 107 5 155m-75 66c19-13 39-16 58-9m66 11c-13-10-27-13-44-10" />
+        </svg>
+      </div>
+      <p class="sparta-caption">A za Srbiju!</p>
+      <button class="again-button" id="back" type="button">Nazad</button>
     </section>
   </main>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
