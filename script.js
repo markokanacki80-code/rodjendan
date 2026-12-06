@@ -1,13 +1,19 @@
-const openCard = document.getElementById("openCard");
-const invite = document.getElementById("invite");
-const birthday = document.getElementById("birthday");
+const cover = document.getElementById('cover');
+const inside = document.getElementById('inside');
+const openButton = document.getElementById('open-card');
+const againButton = document.getElementById('again');
 
-openCard.addEventListener("click", () => {
-  invite.classList.add("hidden");
-  birthday.classList.remove("hidden");
-  birthday.setAttribute("aria-hidden", "false");
+function showInside() {
+  cover.hidden = true;
+  inside.hidden = false;
+  document.getElementById('inside').focus({ preventScroll: true });
+}
 
-  if (document.documentElement.requestFullscreen) {
-    document.documentElement.requestFullscreen().catch(() => {});
-  }
-});
+function showCover() {
+  inside.hidden = true;
+  cover.hidden = false;
+  openButton.focus();
+}
+
+openButton.addEventListener('click', showInside);
+againButton.addEventListener('click', showCover);

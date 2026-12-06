@@ -1,31 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Čestitka za Dušana</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#a81722" />
+  <title>Rođendanska čestitka za Dušana</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="card" id="card">
-    <section class="invite" id="invite">
-      <div class="ornament">❧ ─── ✦ ─── ☙</div>
-      <h1>Dusane,</h1>
-      <button id="openCard" type="button">klikni ovde</button>
-      <div class="ornament">❧ ─── ✦ ─── ☙</div>
+  <main class="greeting-card" aria-live="polite">
+    <div class="woven-frame" aria-hidden="true"></div>
+
+    <section class="cover" id="cover">
+      <p class="eyebrow">Jedna čestitka od srca</p>
+      <h1>Dušane,</h1>
+      <p class="cover-note">danas je tvoj dan!</p>
+      <button class="open-button" id="open-card" type="button">
+        Klikni ovde <span aria-hidden="true">↗</span>
+      </button>
+      <p class="small-flourish" aria-hidden="true">✦ &nbsp; ❋ &nbsp; ✦</p>
     </section>
 
-    <section class="birthday hidden" id="birthday" aria-hidden="true">
-      <div class="confetti" aria-hidden="true"></div>
-      <div class="ajduci" aria-label="Animirani Ajduci">
-        <div class="ajduk ajduk-one"><span class="shajkaca"></span><span class="face">◕‿◕</span><span class="gun">➤</span></div>
-        <div class="ajduk ajduk-two"><span class="shajkaca"></span><span class="face">◕‿◕</span><span class="gun">➤</span></div>
-        <div class="ajduk ajduk-three"><span class="shajkaca"></span><span class="face">◕‿◕</span><span class="gun">➤</span></div>
+    <section class="inside" id="inside" hidden>
+      <p class="eyebrow">Uz pesmu, ponos i dobro društvo</p>
+      <div class="hajduci-scene" role="img" aria-label="Tri razigrana hajduka u tradicionalnoj odeći, sa šajkačama, vezenim jelecima i pojasima">
+        <svg class="hajduci" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <pattern id="embroidery" width="12" height="12" patternUnits="userSpaceOnUse">
+              <path d="M6 0 12 6 6 12 0 6Z" fill="none" stroke="#d5b66e" stroke-width="1.5" />
+              <circle cx="6" cy="6" r="1.4" fill="#d5b66e" />
+            </pattern>
+          </defs>
+          <g class="figure figure-left" transform="translate(27 26) scale(.78)">
+            <path class="coat" d="M38 104 Q52 88 78 88h38q26 0 40 16l18 92H20Z" />
+            <path class="shirt" d="M78 83h38l12 116H67Z" />
+            <path class="vest" d="m63 91 26 12-10 96H36l15-82Zm68 0-26 12 10 96h43l-15-82Z" />
+            <path class="stitch" d="M63 105h15m-18 12h15m-17 12h15m-17 12h15m-17 12h15m-17 12h15m44-60h15m-13 12h15m-13 12h15m-13 12h15m-13 12h15m-13 12h15" />
+            <path class="sash" d="m35 157 136 10-3 19-136-10Z" />
+            <path class="face" d="M69 34q0-30 30-30t30 30v28q0 37-30 37T69 62Z" />
+            <path class="hair" d="M68 45q-10-35 22-42 28-8 43 14l-2 12q-19-9-33-10-12 15-30 26Z" />
+            <path class="moustache" d="M78 61q8-7 19 0 10-7 20 0-2 12-12 8l-8-4-8 4q-9 4-11-8Z" />
+            <path class="cap" d="M65 35q2-36 35-37 33 0 37 37l-4 9H69Z" />
+            <path class="cap-band" d="M68 34h67" />
+            <path class="belt" d="M51 177h83v15H51Z" />
+            <circle class="buckle" cx="93" cy="184" r="6" />
+            <path class="trouser" d="M49 195h41l-5 36H42Zm48 0h41l8 36h-43Z" />
+          </g>
+          <g class="figure figure-center" transform="translate(195 3) scale(1.02)">
+            <path class="coat" d="M38 104 Q52 88 78 88h38q26 0 40 16l18 92H20Z" />
+            <path class="shirt" d="M78 83h38l12 116H67Z" />
+            <path class="vest" d="m63 91 26 12-10 96H36l15-82Zm68 0-26 12 10 96h43l-15-82Z" />
+            <path class="stitch" d="M63 105h15m-18 12h15m-17 12h15m-17 12h15m-17 12h15m-17 12h15m44-60h15m-13 12h15m-13 12h15m-13 12h15m-13 12h15m-13 12h15" />
+            <path class="sash" d="m35 157 136 10-3 19-136-10Z" />
+            <path class="face" d="M69 34q0-30 30-30t30 30v28q0 37-30 37T69 62Z" />
+            <path class="hair" d="M68 45q-10-35 22-42 28-8 43 14l-2 12q-19-9-33-10-12 15-30 26Z" />
+            <path class="moustache" d="M78 61q8-7 19 0 10-7 20 0-2 12-12 8l-8-4-8 4q-9 4-11-8Z" />
+            <path class="cap" d="M65 35q2-36 35-37 33 0 37 37l-4 9H69Z" />
+            <path class="cap-band" d="M68 34h67" />
+            <path class="belt" d="M51 177h83v15H51Z" />
+            <circle class="buckle" cx="93" cy="184" r="6" />
+            <path class="trouser" d="M49 195h41l-5 36H42Zm48 0h41l8 36h-43Z" />
+          </g>
+          <g class="figure figure-right" transform="translate(365 26) scale(.78)">
+            <path class="coat" d="M38 104 Q52 88 78 88h38q26 0 40 16l18 92H20Z" />
+            <path class="shirt" d="M78 83h38l12 116H67Z" />
+            <path class="vest" d="m63 91 26 12-10 96H36l15-82Zm68 0-26 12 10 96h43l-15-82Z" />
+            <path class="stitch" d="M63 105h15m-18 12h15m-17 12h15m-17 12h15m-17 12h15m-17 12h15m44-60h15m-13 12h15m-13 12h15m-13 12h15m-13 12h15m-13 12h15" />
+            <path class="sash" d="m35 157 136 10-3 19-136-10Z" />
+            <path class="face" d="M69 34q0-30 30-30t30 30v28q0 37-30 37T69 62Z" />
+            <path class="hair" d="M68 45q-10-35 22-42 28-8 43 14l-2 12q-19-9-33-10-12 15-30 26Z" />
+            <path class="moustache" d="M78 61q8-7 19 0 10-7 20 0-2 12-12 8l-8-4-8 4q-9 4-11-8Z" />
+            <path class="cap" d="M65 35q2-36 35-37 33 0 37 37l-4 9H69Z" />
+            <path class="cap-band" d="M68 34h67" />
+            <path class="belt" d="M51 177h83v15H51Z" />
+            <circle class="buckle" cx="93" cy="184" r="6" />
+            <path class="trouser" d="M49 195h41l-5 36H42Zm48 0h41l8 36h-43Z" />
+          </g>
+        </svg>
+        <span class="spark spark-one" aria-hidden="true">✦</span>
+        <span class="spark spark-two" aria-hidden="true">✧</span>
+        <span class="spark spark-three" aria-hidden="true">✦</span>
       </div>
-      <h2>Srećan rođendan!</h2>
-      <p>žele ti tvoji <strong>Ajduci</strong>!</p>
-      <p class="ziv">Živ bio!</p>
-      <div class="ornament">❧ ─── ✦ ─── ☙</div>
+      <h2>Srećan rođendan, Dušane!</h2>
+      <p class="wish">Žele ti tvoji <strong>Ajduci!</strong></p>
+      <p class="toast">Živ bio!</p>
+      <p class="small-flourish" aria-hidden="true">✦ &nbsp; ❋ &nbsp; ✦</p>
+      <button class="again-button" id="again" type="button">Pročitaj ponovo</button>
     </section>
   </main>
   <script src="script.js"></script>
