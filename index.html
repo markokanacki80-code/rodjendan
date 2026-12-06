@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#c6363c" />
   <title>Rođendanska čestitka za Dušana</title>
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <main class="greeting-card" aria-live="polite">
@@ -27,6 +27,10 @@
       <div class="hajduci-scene" role="img" aria-label="Tri hajduka u crvenom, plavom i belom odelu, ravnomerno raspoređena">
         <svg class="hajduci" viewBox="0 0 600 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
+            <style>
+              .coat, .vest, .trouser { fill: currentColor !important; }
+              .sash { fill: currentColor !important; }
+            </style>
             <g id="hajduk">
               <path class="coat" d="M38 104Q52 88 78 88h38q26 0 40 16l18 92H20Z" />
               <path class="shirt" d="M78 83h38l12 116H67Z" />
@@ -43,9 +47,9 @@
               <path class="trouser" d="M49 195h41l-5 36H42Zm48 0h41l8 36h-43Z" />
             </g>
           </defs>
-          <g class="hajduk-placement hajduk-red" transform="translate(8 38) scale(.76)"><g class="figure"><use href="#hajduk" /></g></g>
-          <g class="hajduk-placement hajduk-blue" transform="translate(211 4) scale(.96)"><g class="figure"><use href="#hajduk" /></g></g>
-          <g class="hajduk-placement hajduk-white" transform="translate(430 38) scale(.76)"><g class="figure"><use href="#hajduk" /></g></g>
+          <g class="hajduk-placement hajduk-red" transform="translate(8 38) scale(.76)"><g class="figure"><use href="#hajduk" style="color:#c62836" /></g></g>
+          <g class="hajduk-placement hajduk-blue" transform="translate(211 4) scale(.96)"><g class="figure"><use href="#hajduk" style="color:#2857a4" /></g></g>
+          <g class="hajduk-placement hajduk-white" transform="translate(430 38) scale(.76)"><g class="figure"><use href="#hajduk" style="color:#f5eddb" /></g></g>
         </svg>
         <span class="spark spark-one" aria-hidden="true">✦</span>
         <span class="spark spark-two" aria-hidden="true">✧</span>
@@ -85,6 +89,6 @@
       <button class="again-button" id="back" type="button">Nazad</button>
     </section>
   </main>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
