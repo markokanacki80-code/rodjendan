@@ -9,7 +9,6 @@
   --gold: #d3a93f;
   --teal: #167c79;
   --green: #58784b;
-  --pink: #f0a2a0;
 }
 
 * { box-sizing: border-box; }
@@ -30,7 +29,7 @@ body {
 }
 
 .greeting-card {
-  width: min(94vw, 780px);
+  width: min(94vw, 880px);
   min-height: min(84vh, 700px);
   position: relative;
   display: grid;
@@ -40,20 +39,33 @@ body {
   box-shadow: 0 26px 70px #10090699;
 }
 
-/* The border borrows the stepped diamonds and bold red selvage of a woven kilim. */
+/* Stepped diamond pattern and bold red selvage inspired by a woven kilim. */
 .woven-frame {
   position: absolute;
   z-index: 1;
   inset: 0;
-  padding: 24px;
+  padding: 25px;
   pointer-events: none;
   border: 20px solid var(--red);
-  background:
-    repeating-conic-gradient(from 45deg, var(--gold) 0% 25%, var(--cream) 0% 50%) 0 0 / 28px 28px;
+  background: repeating-conic-gradient(from 45deg, var(--gold) 0% 25%, var(--cream) 0% 50%) 0 0 / 28px 28px;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
+
+.corner-ornament {
+  position: absolute;
+  z-index: 3;
+  color: var(--cream);
+  font-size: 1.15rem;
+  line-height: 1;
+  text-shadow: 0 1px 2px #641019;
+  pointer-events: none;
+}
+.corner-tl { top: 8px; left: 8px; }
+.corner-tr { top: 8px; right: 8px; }
+.corner-bl { bottom: 8px; left: 8px; }
+.corner-br { bottom: 8px; right: 8px; }
 
 .cover, .inside {
   min-height: 630px;
@@ -66,22 +78,20 @@ body {
   padding: 64px 42px;
   text-align: center;
   background-image:
-    radial-gradient(ellipse at center, transparent 45%, rgba(181,30,43,.07) 46%, transparent 47%),
-    linear-gradient(45deg, transparent 48%, rgba(22,124,121,.07) 49% 51%, transparent 52%);
+    radial-gradient(ellipse at center, transparent 45%, rgba(181,30,43,.08) 46%, transparent 47%),
+    linear-gradient(45deg, transparent 48%, rgba(22,124,121,.08) 49% 51%, transparent 52%);
   background-size: 210px 210px, 30px 30px;
 }
-
 [hidden] { display: none !important; }
 
 .eyebrow {
-  margin: 0 0 18px;
+  margin: 0 0 22px;
   color: var(--red-dark);
   font-size: .82rem;
   font-weight: 700;
   letter-spacing: .19em;
   text-transform: uppercase;
 }
-
 .cover h1, .inside h2 {
   margin: 0;
   color: var(--red-dark);
@@ -89,9 +99,7 @@ body {
   font-weight: 400;
   text-shadow: 2px 2px 0 #d9b866;
 }
-.cover h1 { font-size: clamp(5rem, 15vw, 9.5rem); line-height: 1; }
-.cover-note { margin: 20px 0 28px; font-size: clamp(1.1rem, 3vw, 1.5rem); }
-
+.cover h1 { margin-bottom: 32px; font-size: clamp(5rem, 15vw, 9.5rem); line-height: 1; }
 .open-button, .again-button {
   border: 2px solid var(--gold);
   color: var(--cream);
@@ -114,13 +122,14 @@ body {
 .open-button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--red-dark); }
 .small-flourish { margin: 32px 0 0; color: var(--teal); font-size: 1.5rem; letter-spacing: .25em; }
 
-.inside { min-height: 650px; padding-top: 52px; padding-bottom: 48px; }
+.inside { min-height: 660px; padding: 52px 30px 48px; }
 .inside .eyebrow { margin-bottom: 0; }
-.hajduci-scene { width: min(100%, 560px); height: clamp(185px, 34vw, 250px); position: relative; margin: 0 auto 8px; }
+.hajduci-scene { width: min(100%, 760px); height: clamp(205px, 34vw, 270px); position: relative; margin: 0 auto 8px; }
 .hajduci { width: 100%; height: 100%; overflow: visible; }
 .figure { transform-box: fill-box; transform-origin: center bottom; animation: hajduk-dance 1.15s ease-in-out infinite alternate; }
 .figure-center { animation-delay: -.55s; }
 .figure-right { animation-delay: -.25s; }
+.figure-extra { animation-duration: 1.35s; }
 .coat { fill: #302923; stroke: #171411; stroke-width: 3; }
 .shirt { fill: #e8dcc1; stroke: #563a2c; stroke-width: 2; }
 .vest { fill: #50372b; stroke: #1e1915; stroke-width: 2; }
@@ -133,6 +142,15 @@ body {
 .belt { fill: #36271e; stroke: #18120e; stroke-width: 2; }
 .buckle { fill: #d0ad5d; stroke: #694d20; stroke-width: 2; }
 .trouser { fill: #43392e; stroke: #211b15; stroke-width: 2; }
+.figure-green .coat { fill: #354b37; }
+.figure-green .vest { fill: #7d332c; }
+.figure-green .sash { fill: #d1ad5f; }
+.feather { fill: #a61f2b; stroke: #6f1420; stroke-width: 3; }
+.figure-blue .coat { fill: #304558; }
+.figure-blue .vest { fill: #276c68; }
+.figure-blue .sash { fill: #a91f2d; }
+.figure-blue .turban { fill: #e8dfc7; stroke: #574636; stroke-width: 3; }
+.figure-blue .turban-fold { fill: none; stroke: #b89a56; stroke-width: 3; }
 .spark { position: absolute; color: var(--gold); font-size: 1.6rem; animation: twinkle 1.6s ease-in-out infinite alternate; }
 .spark-one { top: 18%; left: 10%; }
 .spark-two { top: 8%; right: 12%; animation-delay: -.6s; }
@@ -144,21 +162,18 @@ body {
 .inside .small-flourish { margin-top: 16px; }
 .again-button { margin-top: 12px; padding: 9px 16px; border-radius: 3px; font-size: .9rem; }
 
-@keyframes hajduk-dance {
-  from { transform: translateY(0) rotate(-2deg); }
-  to { transform: translateY(-11px) rotate(2deg); }
-}
+@keyframes hajduk-dance { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-11px) rotate(2deg); } }
 @keyframes twinkle { from { opacity: .4; transform: scale(.8) rotate(-12deg); } to { opacity: 1; transform: scale(1.15) rotate(12deg); } }
 
-@media (max-width: 560px) {
+@media (max-width: 650px) {
   body { padding: 14px 10px; }
   .greeting-card { min-height: 88vh; }
   .cover, .inside { min-height: 82vh; padding: 48px 27px; }
   .woven-frame { border-width: 13px; padding: 16px; }
   .inside .eyebrow { max-width: 250px; line-height: 1.6; }
-  .hajduci-scene { width: 112%; margin-left: -6%; }
+  .hajduci-scene { width: 118%; height: 210px; margin-left: -9%; }
+  .inside { padding-left: 18px; padding-right: 18px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
