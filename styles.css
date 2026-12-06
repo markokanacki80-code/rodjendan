@@ -1,0 +1,144 @@
+:root {
+  --red: #a32620;
+  --cream: #f6edda;
+  --gold: #c4933a;
+  --dark: #24120d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--dark);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(196,147,58,.12) 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 70%, rgba(196,147,58,.12) 0 2px, transparent 3px),
+    linear-gradient(135deg, #2e1711 25%, #542318 25%, #542318 50%, #2e1711 50%, #2e1711 75%, #542318 75%);
+  background-size: 70px 70px, 90px 90px, 32px 32px;
+}
+
+.card {
+  width: min(92vw, 760px);
+  min-height: min(82vh, 620px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 12px solid var(--gold);
+  outline: 4px solid var(--cream);
+  outline-offset: -20px;
+  border-radius: 8px;
+  background:
+    linear-gradient(45deg, transparent 48%, rgba(163,38,32,.08) 49%, rgba(163,38,32,.08) 51%, transparent 52%) 0 0/24px 24px,
+    var(--cream);
+  box-shadow: 0 20px 60px rgba(0,0,0,.55);
+}
+
+.invite, .birthday {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.invite h1 {
+  margin: 18px 0;
+  color: var(--red);
+  font-size: clamp(4rem, 11vw, 8rem);
+  line-height: 1;
+  text-shadow: 2px 2px 0 #d3b77a;
+}
+
+button {
+  border: 3px double var(--cream);
+  border-radius: 999px;
+  padding: 16px 36px;
+  color: var(--cream);
+  background: var(--red);
+  font-family: inherit;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  cursor: pointer;
+  box-shadow: 0 7px 0 #651712;
+  transition: transform .15s, box-shadow .15s;
+}
+
+button:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #651712; }
+button:active { transform: translateY(4px); box-shadow: 0 3px 0 #651712; }
+
+.ornament { color: var(--gold); font-size: clamp(1.2rem, 3vw, 2rem); letter-spacing: 8px; }
+.hidden { display: none; }
+
+.birthday { align-content: center; gap: 10px; }
+.birthday h2 {
+  margin: 25px 0 0;
+  color: var(--red);
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  line-height: 1;
+}
+.birthday p { margin: 8px 0; font-size: clamp(1.5rem, 5vw, 3rem); }
+.birthday strong { color: var(--red); }
+.ziv { color: var(--red); font-weight: bold; text-transform: uppercase; letter-spacing: 5px; }
+
+.ajduci {
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 35px;
+}
+
+.ajduk {
+  width: 78px;
+  height: 120px;
+  position: relative;
+  border: 4px solid #3a271b;
+  border-radius: 35px 35px 12px 12px;
+  background: repeating-linear-gradient(90deg, #5f3022 0 12px, #c7b26a 12px 18px);
+  animation: dance 1s ease-in-out infinite alternate;
+}
+.ajduk-two { animation-delay: -.25s; }
+.ajduk-three { animation-delay: -.5s; }
+.shajkaca {
+  position: absolute;
+  width: 58px;
+  height: 28px;
+  left: 6px;
+  top: -24px;
+  transform: rotate(-4deg);
+  border: 3px solid #3a271b;
+  border-radius: 50% 50% 8px 8px;
+  background: #f3ead7;
+}
+.face { position: absolute; top: 22px; left: 12px; font-size: 25px; }
+.gun { position: absolute; right: -38px; top: 70px; font-size: 38px; transform: rotate(-15deg); }
+
+@keyframes dance {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-18px) rotate(3deg); }
+}
+
+.confetti::before, .confetti::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--red) 0 3px, transparent 4px),
+    radial-gradient(circle, var(--gold) 0 3px, transparent 4px),
+    radial-gradient(circle, #5b2a20 0 3px, transparent 4px);
+  background-size: 90px 90px, 110px 110px, 130px 130px;
+  animation: fall 8s linear infinite;
+}
+.confetti::after { animation-duration: 12s; animation-direction: reverse; opacity: .7; }
+@keyframes fall { to { transform: translateY(20vh) rotate(15deg); } }
+
+@media (max-width: 520px) {
+  .card { min-height: 78vh; }
+  .ajduci { gap: 18px; transform: scale(.75); }
+}
