@@ -34,12 +34,11 @@ body {
   position: relative;
   display: grid;
   place-items: stretch;
-  overflow: hidden;
+  overflow: visible;
   background: var(--cream);
   box-shadow: 0 26px 70px #10090699;
 }
 
-/* Stepped diamond pattern and bold red selvage inspired by a woven kilim. */
 .woven-frame {
   position: absolute;
   z-index: 1;
@@ -52,7 +51,6 @@ body {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
-
 .corner-ornament {
   position: absolute;
   z-index: 3;
@@ -122,14 +120,28 @@ body {
 .open-button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--red-dark); }
 .small-flourish { margin: 32px 0 0; color: var(--teal); font-size: 1.5rem; letter-spacing: .25em; }
 
-.inside { min-height: 660px; padding: 52px 30px 48px; }
-.inside .eyebrow { margin-bottom: 0; }
-.hajduci-scene { width: min(100%, 760px); height: clamp(205px, 34vw, 270px); position: relative; margin: 0 auto 8px; }
+.inside { min-height: 740px; padding: 68px 30px 58px; }
+.inside .eyebrow { margin-bottom: 8px; font-size: .92rem; }
+.hajduci-scene {
+  width: min(100%, 760px);
+  height: clamp(240px, 36vw, 300px);
+  position: relative;
+  margin: 0 auto 15px;
+  border-top: 2px solid rgba(181,30,43,.22);
+  border-bottom: 2px solid rgba(181,30,43,.22);
+  background: repeating-linear-gradient(90deg, transparent 0 28px, rgba(181,30,43,.045) 28px 30px);
+}
 .hajduci { width: 100%; height: 100%; overflow: visible; }
-.figure { transform-box: fill-box; transform-origin: center bottom; animation: hajduk-dance 1.15s ease-in-out infinite alternate; }
-.figure-center { animation-delay: -.55s; }
-.figure-right { animation-delay: -.25s; }
-.figure-extra { animation-duration: 1.35s; }
+/* Keep each figure's SVG placement transform; animate its inner drawing instead. */
+.figure { animation: none; }
+.figure > use {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: hajduk-dance 1.15s ease-in-out infinite alternate;
+}
+.figure-center > use { animation-delay: -.55s; }
+.figure-right > use { animation-delay: -.25s; }
+.figure-extra > use { animation-duration: 1.35s; }
 .coat { fill: #302923; stroke: #171411; stroke-width: 3; }
 .shirt { fill: #e8dcc1; stroke: #563a2c; stroke-width: 2; }
 .vest { fill: #50372b; stroke: #1e1915; stroke-width: 2; }
@@ -151,28 +163,46 @@ body {
 .figure-blue .sash { fill: #a91f2d; }
 .figure-blue .turban { fill: #e8dfc7; stroke: #574636; stroke-width: 3; }
 .figure-blue .turban-fold { fill: none; stroke: #b89a56; stroke-width: 3; }
-.spark { position: absolute; color: var(--gold); font-size: 1.6rem; animation: twinkle 1.6s ease-in-out infinite alternate; }
-.spark-one { top: 18%; left: 10%; }
-.spark-two { top: 8%; right: 12%; animation-delay: -.6s; }
-.spark-three { bottom: 20%; right: 4%; animation-delay: -.9s; }
-.inside h2 { font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1.05; }
-.wish { margin: 12px 0 0; font-size: clamp(1.35rem, 4vw, 2rem); }
+.spark { position: absolute; color: var(--gold); font-size: 2rem; animation: twinkle 1.6s ease-in-out infinite alternate; }
+.spark-one { top: 10%; left: 3%; }
+.spark-two { top: 7%; right: 5%; animation-delay: -.6s; }
+.spark-three { bottom: 10%; right: 1%; animation-delay: -.9s; }
+.inside h2 { font-size: clamp(3rem, 7vw, 5rem); line-height: 1.08; }
+.wish { margin: 18px 0 0; font-size: clamp(1.8rem, 4.5vw, 2.65rem); }
 .wish strong { color: var(--red); }
-.toast { margin: 8px 0 0; color: var(--red-dark); font-size: clamp(1.7rem, 5vw, 2.8rem); font-weight: 700; letter-spacing: .08em; }
-.inside .small-flourish { margin-top: 16px; }
-.again-button { margin-top: 12px; padding: 9px 16px; border-radius: 3px; font-size: .9rem; }
+.toast { margin: 12px 0 0; color: var(--red-dark); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: .08em; }
+.inside .small-flourish { margin-top: 20px; font-size: 2rem; }
+.again-button { margin-top: 14px; padding: 11px 20px; border-radius: 3px; font-size: 1rem; }
 
-@keyframes hajduk-dance { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-11px) rotate(2deg); } }
+.inside::before, .inside::after {
+  position: absolute;
+  left: 50%;
+  z-index: 0;
+  color: rgba(181,30,43,.27);
+  font-size: 1.3rem;
+  letter-spacing: .75rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.inside::before { content: '✦ ❋ ✦ ❋ ✦ ❋ ✦'; top: 25px; }
+.inside::after { content: '✦ ❋ ✦ ❋ ✦ ❋ ✦'; bottom: 22px; }
+.inside > * { position: relative; z-index: 1; }
+
+@keyframes hajduk-dance { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-12px) rotate(2deg); } }
 @keyframes twinkle { from { opacity: .4; transform: scale(.8) rotate(-12deg); } to { opacity: 1; transform: scale(1.15) rotate(12deg); } }
 
 @media (max-width: 650px) {
   body { padding: 14px 10px; }
   .greeting-card { min-height: 88vh; }
-  .cover, .inside { min-height: 82vh; padding: 48px 27px; }
+  .cover, .inside { min-height: 82vh; padding: 52px 25px; }
+  .inside { min-height: 760px; padding-left: 18px; padding-right: 18px; }
   .woven-frame { border-width: 13px; padding: 16px; }
-  .inside .eyebrow { max-width: 250px; line-height: 1.6; }
-  .hajduci-scene { width: 118%; height: 210px; margin-left: -9%; }
-  .inside { padding-left: 18px; padding-right: 18px; }
+  .inside .eyebrow { max-width: 280px; line-height: 1.6; }
+  .hajduci-scene { width: 100%; height: 235px; margin: 0 auto 18px; }
+  .inside h2 { font-size: clamp(2.7rem, 10vw, 3.8rem); }
+  .wish { font-size: clamp(1.7rem, 7vw, 2.25rem); }
+  .toast { font-size: clamp(2.1rem, 8vw, 2.8rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
